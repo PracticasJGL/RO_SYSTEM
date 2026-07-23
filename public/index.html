@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Sistema de Quejas</title></head>
+<body>
+<script>
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.replace('login.html');
+  } else {
+    fetch('/.netlify/functions/me', { headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => (r.ok ? window.location.replace('quejas.html') : window.location.replace('login.html')))
+      .catch(() => window.location.replace('login.html'));
+  }
+</script>
+</body>
+</html>

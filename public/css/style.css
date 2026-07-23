@@ -1,0 +1,172 @@
+:root {
+  --azul-primario: #0d3b66;
+  --azul-oscuro: #082744;
+  --azul-claro: #e8f0fa;
+  --gris-fondo: #f4f6f9;
+  --gris-borde: #dfe4ea;
+  --texto: #2b2f38;
+  --exito: #2e7d32;
+  --alerta: #ed6c02;
+  --peligro: #c62828;
+  --critico: #6a1b9a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--gris-fondo);
+  color: var(--texto);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- LOGIN ---------- */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--azul-primario), var(--azul-oscuro));
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 40px 32px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+.login-card h1 {
+  font-size: 1.4rem;
+  color: var(--azul-primario);
+  font-weight: 700;
+}
+.login-card .subtitulo {
+  color: #6b7280;
+  font-size: .9rem;
+  margin-bottom: 24px;
+}
+
+/* ---------- LAYOUT PRINCIPAL ---------- */
+.app-shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 250px;
+  background: var(--azul-oscuro);
+  color: #fff;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  overflow-y: auto;
+  z-index: 1030;
+  transition: transform .25s ease;
+}
+.sidebar .brand {
+  padding: 20px 18px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.sidebar .brand small { display:block; font-weight:400; color:#9db4cf; font-size:.75rem; }
+.sidebar .nav-link {
+  color: #cfe0f2;
+  padding: 12px 18px;
+  border-left: 3px solid transparent;
+  font-size: .92rem;
+}
+.sidebar .nav-link i { width: 22px; display:inline-block; }
+.sidebar .nav-link.active, .sidebar .nav-link:hover {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  border-left-color: #4f9cf9;
+}
+
+.main-content { margin-left: 250px; flex: 1; min-width: 0; }
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.abierto { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+}
+
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--gris-borde);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.page-body { padding: 24px; }
+
+/* ---------- TARJETAS KPI ---------- */
+.kpi-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--gris-borde);
+  box-shadow: 0 2px 6px rgba(20,30,60,.04);
+  height: 100%;
+}
+.kpi-card .kpi-valor { font-size: 1.8rem; font-weight: 700; color: var(--azul-primario); }
+.kpi-card .kpi-label { color: #6b7280; font-size: .82rem; text-transform: uppercase; letter-spacing:.03em; }
+.kpi-card .kpi-icono {
+  width: 42px; height: 42px; border-radius: 10px;
+  display:flex; align-items:center; justify-content:center;
+  background: var(--azul-claro); color: var(--azul-primario); font-size:1.1rem;
+}
+
+.card-panel {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--gris-borde);
+  box-shadow: 0 2px 6px rgba(20,30,60,.04);
+  padding: 20px;
+}
+
+/* ---------- BADGES DE PRIORIDAD Y ESTADO ---------- */
+.badge-prioridad-Baja { background: #e2f5e6; color: var(--exito); }
+.badge-prioridad-Media { background: #fff2e0; color: var(--alerta); }
+.badge-prioridad-Alta { background: #fde3e3; color: var(--peligro); }
+.badge-prioridad-Crítica { background: #f1e3fb; color: var(--critico); }
+
+.badge-estado-Abierta { background: #fde3e3; color: var(--peligro); }
+.badge-estado-En.proceso, .badge-estado-En_proceso { background: #fff2e0; color: var(--alerta); }
+.badge-estado-Resuelta { background: #e2f5e6; color: var(--exito); }
+.badge-estado-Cerrada { background: #e6e9ee; color: #4a5568; }
+
+.badge-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+/* ---------- TABLA ---------- */
+.tabla-quejas thead { background: var(--azul-claro); color: var(--azul-primario); }
+.tabla-quejas th, .tabla-quejas td { vertical-align: middle; font-size: .88rem; }
+.tabla-quejas tbody tr:hover { background: #f8fafc; cursor: pointer; }
+
+.btn-primario-hotel {
+  background: var(--azul-primario);
+  border-color: var(--azul-primario);
+  color: #fff;
+}
+.btn-primario-hotel:hover { background: var(--azul-oscuro); border-color: var(--azul-oscuro); color:#fff; }
+
+.form-elegante label { font-weight: 600; font-size: .85rem; color:#374151; }
+.form-elegante .form-control, .form-elegante .form-select {
+  border-radius: 8px;
+  border-color: var(--gris-borde);
+}
+
+.avatar-circulo {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--azul-primario); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:.9rem;
+}
+
+.hidden { display: none !important; }

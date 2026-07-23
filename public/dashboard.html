@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard - Sistema de Quejas</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <div class="main-content">
+    <div class="page-body">
+      <h4 class="mb-3">Dashboard general</h4>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-md-3">
+          <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div><div class="kpi-valor" id="kpiTotal">-</div><div class="kpi-label">Total quejas</div></div>
+            <div class="kpi-icono"><i class="fa-solid fa-inbox"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div><div class="kpi-valor" id="kpiAbiertas">-</div><div class="kpi-label">Abiertas</div></div>
+            <div class="kpi-icono"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div><div class="kpi-valor" id="kpiProceso">-</div><div class="kpi-label">En proceso</div></div>
+            <div class="kpi-icono"><i class="fa-solid fa-spinner"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div><div class="kpi-valor" id="kpiResueltas">-</div><div class="kpi-label">Resueltas/Cerradas</div></div>
+            <div class="kpi-icono"><i class="fa-solid fa-circle-check"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-md-3">
+          <div class="kpi-card">
+            <div class="kpi-valor" id="kpiTiempoProm" style="font-size:1.3rem;">-</div>
+            <div class="kpi-label">Tiempo promedio de resolución (horas)</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi-card">
+            <div class="kpi-valor" id="kpiPorcentaje" style="font-size:1.3rem;">-</div>
+            <div class="kpi-label">% de resolución</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi-card">
+            <div class="kpi-valor" id="kpiDeptoTop" style="font-size:1.1rem;">-</div>
+            <div class="kpi-label">Depto. con más incidencias</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi-card">
+            <div class="kpi-valor" id="kpiComparativo" style="font-size:1.3rem;">-</div>
+            <div class="kpi-label">Mes actual vs. anterior</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="card-panel">
+            <h6 class="mb-3">Quejas por día (últimos 14 días)</h6>
+            <canvas id="chartPorDia" height="140"></canvas>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card-panel">
+            <h6 class="mb-3">Comparación mensual (últimos 12 meses)</h6>
+            <canvas id="chartPorMes" height="140"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="card-panel">
+            <h6 class="mb-3">Quejas por departamento</h6>
+            <canvas id="chartDepartamento"></canvas>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-panel">
+            <h6 class="mb-3">Tipos de queja más frecuentes</h6>
+            <canvas id="chartTipo"></canvas>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-panel">
+            <h6 class="mb-3">Quejas por prioridad</h6>
+            <canvas id="chartPrioridad"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

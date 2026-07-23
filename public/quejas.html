@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quejas - Sistema de Quejas</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <div class="main-content">
+    <div class="page-body">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h4 class="mb-0">Quejas registradas</h4>
+        <div class="d-flex gap-2" id="botonesReporte">
+          <button class="btn btn-outline-secondary btn-sm" id="btnExcel"><i class="fa-solid fa-file-excel me-1"></i>Excel</button>
+          <button class="btn btn-outline-secondary btn-sm" id="btnPdf"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+          <a class="btn btn-primario-hotel btn-sm" href="nueva-queja.html"><i class="fa-solid fa-plus me-1"></i>Nueva queja</a>
+        </div>
+      </div>
+
+      <div class="card-panel mb-3">
+        <form id="formFiltros" class="row g-2 form-elegante">
+          <div class="col-6 col-md-2">
+            <label class="form-label">Folio</label>
+            <input type="text" class="form-control form-control-sm" name="folio">
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label">Huésped</label>
+            <input type="text" class="form-control form-control-sm" name="huesped">
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label">Habitación</label>
+            <input type="text" class="form-control form-control-sm" name="habitacion">
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label">Departamento</label>
+            <select class="form-select form-select-sm" name="departamento_id"><option value="">Todos</option></select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label">Estado</label>
+            <select class="form-select form-select-sm" name="estado_id"><option value="">Todos</option></select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label">Prioridad</label>
+            <select class="form-select form-select-sm" name="prioridad">
+              <option value="">Todas</option>
+              <option>Baja</option><option>Media</option><option>Alta</option><option>Crítica</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label">Desde</label>
+            <input type="date" class="form-control form-control-sm" name="fecha_desde">
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label">Hasta</label>
+            <input type="date" class="form-control form-control-sm" name="fecha_hasta">
+          </div>
+          <div class="col-12 col-md-4 d-flex align-items-end gap-2">
+            <button type="submit" class="btn btn-primario-hotel btn-sm"><i class="fa-solid fa-magnifying-glass me-1"></i>Buscar</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnLimpiar">Limpiar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-panel">
+        <div class="table-responsive">
+          <table class="table tabla-quejas mb-0">
+            <thead>
+              <tr>
+                <th>Folio</th><th>Fecha</th><th>Huésped</th><th>Hab.</th>
+                <th>Departamento</th><th>Prioridad</th><th>Estado</th><th>Responsable</th>
+              </tr>
+            </thead>
+            <tbody id="tablaBody">
+              <tr><td colspan="8" class="text-center text-muted py-4">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de detalle -->
+<div class="modal fade" id="modalDetalle" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Detalle de la queja</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalDetalleBody">Cargando...</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/quejas.js"></script>
+</body>
+</html>

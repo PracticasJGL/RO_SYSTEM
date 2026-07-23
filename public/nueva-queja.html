@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nueva queja - Sistema de Quejas</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <div class="main-content">
+    <div class="page-body">
+      <h4 class="mb-3">Registrar nueva queja</h4>
+
+      <div id="alertaExito" class="alert alert-success hidden"></div>
+      <div id="alertaError" class="alert alert-danger hidden"></div>
+
+      <div class="card-panel">
+        <form id="formQueja" class="form-elegante row g-3" enctype="multipart/form-data">
+          <div class="col-md-4">
+            <label class="form-label">Nombre del huésped *</label>
+            <input type="text" class="form-control" name="huesped_nombre" required>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Habitación *</label>
+            <input type="text" class="form-control" name="habitacion" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Correo del huésped *</label>
+            <input type="email" class="form-control" name="huesped_email" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Teléfono (opcional)</label>
+            <input type="text" class="form-control" name="huesped_telefono">
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Departamento involucrado *</label>
+            <select class="form-select" name="departamento_id" id="selDepartamento" required></select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Tipo de queja *</label>
+            <select class="form-select" name="tipo_queja_id" id="selTipo" required></select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Prioridad *</label>
+            <select class="form-select" name="prioridad" required>
+              <option value="Baja">Baja</option>
+              <option value="Media" selected>Media</option>
+              <option value="Alta">Alta</option>
+              <option value="Crítica">Crítica</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Responsable asignado</label>
+            <select class="form-select" name="responsable_id" id="selResponsable">
+              <option value="">Sin asignar</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Descripción detallada *</label>
+            <textarea class="form-control" name="descripcion" rows="3" required></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Acción inmediata realizada</label>
+            <textarea class="form-control" name="accion_inmediata" rows="2"></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Observaciones</label>
+            <textarea class="form-control" name="observaciones" rows="2"></textarea>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Evidencia (imágenes o PDF, máx. 8 archivos)</label>
+            <input type="file" class="form-control" name="evidencias" multiple accept="image/*,application/pdf">
+          </div>
+
+          <div class="col-12 d-flex justify-content-end gap-2">
+            <button type="reset" class="btn btn-outline-secondary">Limpiar</button>
+            <button type="submit" class="btn btn-primario-hotel px-4"><i class="fa-solid fa-paper-plane me-1"></i>Enviar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/nueva-queja.js"></script>
+</body>
+</html>
